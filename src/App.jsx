@@ -7,6 +7,7 @@ import {
   PageHeading,
   PhotoCarousel,
   SchoolCredits,
+  TravelVideo,
   pages,
 } from "./components/SchoolSections";
 import {
@@ -65,15 +66,6 @@ const photos = [
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
 ];
-function getPageFromHash() {
-  const id = window.location.hash.slice(1);
-  if (id === "historia-detalle") return "historia";
-  if (id.startsWith("ref-") || id === "creditos-imagenes") return "referencias";
-  if (["recorrido", "explora", "galeria"].includes(id)) return "experiencia";
-  if (["visita", "ubicacion", "recomendaciones", "contacto"].includes(id))
-    return "guia";
-  return pages.some((page) => page.id === id) ? id : "inicio";
-}
 function Out({ href, children, className = "" }) {
   return (
     <a
@@ -106,7 +98,7 @@ function Brand() {
   );
 }
 export default function App() {
-  const [activePage, setActivePage] = useState(getPageFromHash);
+  const [activeSection, setActiveSection] = useState("inicio");
   const [menu, setMenu] = useState(false),
     [dark, setDark] = useState(
       () => localStorage.getItem("rail-theme") === "dark",
@@ -117,27 +109,32 @@ export default function App() {
   const dialog = useRef(null),
     trigger = useRef(null);
   useEffect(() => {
-    const navigate = () => {
-      if (window.location.hash !== "#contenido")
-        setActivePage(getPageFromHash());
-      setMenu(false);
+    let frame;
+    const updateSection = () => {
+      const threshold = document.querySelector(".header").offsetHeight + 100;
+      const groups = Array.from(document.querySelectorAll("[data-section]"));
+      const current = groups
+        .filter((group) => group.getBoundingClientRect().top <= threshold)
+        .at(-1);
+      setActiveSection(current?.dataset.section || "inicio");
     };
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateSection);
+    };
+    const navigate = () => setMenu(false);
+    document.title = "Nariz del Diablo | Un viaje que desafía los Andes";
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
+    scheduleUpdate();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", navigate);
+    };
   }, []);
-  useEffect(() => {
-    document.title = `${pages.find((page) => page.id === activePage).title} | Nariz del Diablo`;
-    const frame = requestAnimationFrame(() => {
-      document
-        .querySelector(`.site-page[data-page="${activePage}"] h1`)
-        ?.focus({ preventScroll: true });
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (target && !target.closest("[hidden]"))
-        target.scrollIntoView({ behavior: "instant" });
-      else window.scrollTo({ top: 0, behavior: "instant" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [activePage]);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     localStorage.setItem("rail-theme", dark ? "dark" : "light");
@@ -172,7 +169,7 @@ export default function App() {
             <a
               href={"#" + id}
               key={id}
-              aria-current={activePage === id ? "page" : undefined}
+              aria-current={activeSection === id ? "location" : undefined}
               onClick={() => setMenu(false)}
             >
               {label}
@@ -200,12 +197,8 @@ export default function App() {
           </button>
         </div>
       </header>
-      <main id="contenido">
-        <div
-          className="site-page"
-          data-page="inicio"
-          hidden={activePage !== "inicio"}
-        >
+      <main id="contenido" tabIndex={-1}>
+        <div className="section-group" data-section="inicio">
           <section className="hero" id="inicio">
             <img
               className="hero-image"
@@ -276,11 +269,7 @@ export default function App() {
           </section>
           <Introduction />
         </div>
-        <div
-          className="site-page"
-          data-page="historia"
-          hidden={activePage !== "historia"}
-        >
+        <div className="section-group" data-section="historia">
           <PageHeading page="historia" />
           <section id="historia-detalle" className="section wrap story">
             <div className="story-visual">
@@ -342,11 +331,7 @@ export default function App() {
           </section>
           <CulturalContent />
         </div>
-        <div
-          className="site-page"
-          data-page="experiencia"
-          hidden={activePage !== "experiencia"}
-        >
+        <div className="section-group" data-section="experiencia">
           <PageHeading page="experiencia" />
           <section className="route-section" id="recorrido">
             <div className="wrap">
@@ -525,12 +510,9 @@ export default function App() {
               </a>
             </div>
           </section>
+          <TravelVideo poster="/images/tren-2018.webp" />
         </div>
-        <div
-          className="site-page"
-          data-page="guia"
-          hidden={activePage !== "guia"}
-        >
+        <div className="section-group" data-section="guia">
           <PageHeading page="guia" />
           <section className="section wrap" id="visita">
             <div className="section-heading">
@@ -904,11 +886,7 @@ export default function App() {
             </div>
           </section>
         </div>
-        <div
-          className="site-page"
-          data-page="referencias"
-          hidden={activePage !== "referencias"}
-        >
+        <div className="section-group" data-section="referencias">
           <Bibliography photos={photos} />
         </div>
       </main>

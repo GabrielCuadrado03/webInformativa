@@ -8,6 +8,8 @@ import {
   GraduationCap,
   History,
   MapPin,
+  Play,
+  Clock3,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -46,12 +48,12 @@ export const pages = [
 export function PageHeading({ page }) {
   const item = pages.find((p) => p.id === page);
   return (
-    <section className="page-heading wrap" id={page}>
+    <section className="page-heading wrap" id={page} tabIndex={-1}>
       <p className="eyebrow">
         <span />
         {String(pages.indexOf(item) + 1).padStart(2, "0")} / NARIZ DEL DIABLO
       </p>
-      <h1 tabIndex={-1}>{item.title}</h1>
+      <h2>{item.title}</h2>
       <p>{item.text}</p>
     </section>
   );
@@ -419,6 +421,16 @@ const references = [
     url: "https://www.alausi.gob.ec/index.php/ferrocarril.html",
   },
   {
+    id: "video",
+    author: "SUCU",
+    date: "2026, 8 de febrero",
+    title:
+      "Subí al “TREN MÁS DIFÍCIL del MUNDO”: Alausí-Sibambe. El ZIGZAG en la “Nariz del diablo”",
+    type: "Video",
+    site: "YouTube",
+    url: "https://www.youtube.com/watch?v=wwplpqDfvP4",
+  },
+  {
     id: "opiniones",
     author: "Wanderlog",
     date: "s. f.",
@@ -449,6 +461,17 @@ export function Bibliography({ photos }) {
       date: "2014, 30 de noviembre",
       title: "Train station of Alausí 01",
     },
+    {
+      photo: {
+        src: "/images/tren-2018.webp",
+        url: "https://commons.wikimedia.org/wiki/File:Alaus%C3%AD_-_Tren_Nariz_del_Diablo.jpg",
+        license: "CC BY 2.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      },
+      author: "Lorenzoni Macchi, E. A.",
+      date: "2018, 17 de enero",
+      title: "Alausí - Tren Nariz del Diablo",
+    },
   ];
   return (
     <section
@@ -460,7 +483,7 @@ export function Bibliography({ photos }) {
         <span />
         05 / FUENTES Y CRÉDITOS
       </p>
-      <h1 id="references-title" tabIndex={-1}>Referencias bibliográficas</h1>
+      <h2 id="references-title">Referencias bibliográficas</h2>
       <p className="reference-intro">
         Fuentes del proyecto organizadas conforme a APA 7.ª edición. Las fechas
         corresponden a las publicaciones; “s. f.” indica que no se identifica
@@ -475,7 +498,7 @@ export function Bibliography({ photos }) {
           operativos difieren de esas fuentes.
         </p>
       </div>
-      <h2>Fuentes de información</h2>
+      <h3>Fuentes de información</h3>
       <ol className="apa-list">
         {references.map((r) => (
           <li id={"ref-" + r.id} key={r.id}>
@@ -500,7 +523,7 @@ export function Bibliography({ photos }) {
           </li>
         ))}
       </ol>
-      <h2 id="creditos-imagenes">Créditos de las imágenes</h2>
+      <h3 id="creditos-imagenes">Créditos de las imágenes</h3>
       <p className="reference-intro">
         Fotografías de archivo, anteriores a la operación actual. Las versiones
         de la web se comprimieron a WebP y se recortan según el espacio de
@@ -527,6 +550,110 @@ export function Bibliography({ photos }) {
           </li>
         ))}
       </ol>
+      <aside className="reference-note video-reference-note">
+        <Play size={22} />
+        <p>
+          El video incrustado pertenece al canal <strong>SUCU</strong> y se
+          reproduce desde YouTube. Su autoría, fecha y enlace figuran en la
+          referencia anterior. Las fotografías conservan los créditos y
+          licencias indicados.
+        </p>
+      </aside>
+    </section>
+  );
+}
+
+export function TravelVideo({ poster }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <section
+      className="section wrap travel-video"
+      id="video"
+      aria-labelledby="video-title"
+    >
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">
+            <span />
+            UNA EXPERIENCIA A BORDO
+          </p>
+          <h2 id="video-title">
+            Vive el recorrido
+            <br />
+            <em>sobre rieles.</em>
+          </h2>
+        </div>
+        <p>
+          Una mirada de viajero a la ruta Alausí–Sibambe
+          <br />y al zigzag de la Nariz del Diablo.
+        </p>
+      </div>
+      <div className="video-card">
+        <div className="video-frame">
+          {playing ? (
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/wwplpqDfvP4?autoplay=1&rel=0&playsinline=1"
+              title="Recorrido en tren Alausí–Sibambe: Nariz del Diablo, por SUCU"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              className="video-poster"
+              onClick={() => setPlaying(true)}
+              aria-label="Reproducir el recorrido de la Nariz del Diablo por SUCU"
+            >
+              <img
+                src={poster}
+                alt="Tren de la Nariz del Diablo entre montañas, fotografía de archivo de 2018 usada como portada del video"
+                loading="lazy"
+              />
+              <span className="video-poster-shade" />
+              <span className="video-play">
+                <span className="video-play-icon">
+                  <Play size={28} fill="currentColor" />
+                </span>
+                <span>
+                  VER EL RECORRIDO<small>SUCU · 24 min 23 s</small>
+                </span>
+              </span>
+            </button>
+          )}
+        </div>
+        <div className="video-caption">
+          <div>
+            <p className="eyebrow">VIDEO DE VIAJE · CANAL SUCU</p>
+            <h3>Alausí–Sibambe y el gran zigzag</h3>
+            <p>
+              Publicado el 8 de febrero de 2026 ·{" "}
+              <span>
+                <Clock3 size={13} /> 24 min 23 s
+              </span>
+            </p>
+            <p className="fine video-photo-credit">
+              Portada: fotografía de archivo (2018), Emanuel Agustin Lorenzoni
+              Macchi. <a href="#creditos-imagenes">Créditos y licencia</a>.
+            </p>
+          </div>
+          <a
+            className="text-link"
+            href="https://www.youtube.com/watch?v=wwplpqDfvP4"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver en YouTube <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </div>
+      <div className="video-after">
+        <a className="citation" href="#ref-video">
+          Consultar la referencia y autoría del video
+        </a>
+        <a className="text-link" href="#guia">
+          Prepara tu visita <ArrowRight size={16} />
+        </a>
+      </div>
     </section>
   );
 }
