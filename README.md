@@ -19,7 +19,7 @@ Página continua organizada en cinco apartados: Inicio; Historia y esencia cultu
 
 El contenido principal está en `src/App.jsx`. Los componentes educativos, el video, los créditos y las referencias están en `src/components/SchoolSections.jsx`. Los estilos están en `src/index.css` y `src/school.css`. Las fuentes y las licencias aparecen en el apartado Referencias, con acceso desde el pie. Las imágenes WebP se alojan en `public/images`.
 
-El pie compartido identifica a la Unidad Educativa Esperanza Eterna, curso 3ro BGU, paralelo B, año lectivo 2026–2027 y los cinco autores del proyecto final. Por indicación del equipo, la autoría se presenta de forma conjunta, sin roles individuales.
+El pie compartido identifica a la Unidad Educativa Esperanza Eterna, curso 3ro BGU, paralelo A, año lectivo 2026–2027 y los cinco autores del proyecto final. Por indicación del equipo, la autoría se presenta de forma conjunta, sin roles individuales.
 
 La navegación utiliza anclas nativas con desplazamiento suave, respetando la preferencia de movimiento reducido. Permite enlaces directos, recarga y navegación atrás/adelante. Las anclas anteriores (por ejemplo, `#visita`) se conservan. `#video` lleva al reproductor y `#ref-video` a su referencia APA.
 

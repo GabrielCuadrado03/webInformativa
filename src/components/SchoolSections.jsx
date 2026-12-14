@@ -673,7 +673,7 @@ export function SchoolCredits() {
               Curso: <strong>3ro BGU</strong>
             </span>
             <span>
-              Paralelo: <strong>B</strong>
+              Paralelo: <strong>A</strong>
             </span>
             <span>
               Año lectivo: <strong>2026–2027</strong>

@@ -909,7 +909,7 @@ export default function App() {
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Nariz del Diablo · Proyecto final 3ro
-            BGU B
+            BGU A
           </span>
           <span>HECHO PARA DESCUBRIR ECUADOR</span>
         </div>
