@@ -1,0 +1,494 @@
+/* School project additions use the site's forest, cream and terracotta palette. */
+[tabindex="-1"]:focus { outline: none; }
+.site-page[hidden] {
+  display: none;
+}
+.navigation a[aria-current="page"] {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.page-heading {
+  padding: 55px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+.page-heading h1,
+.bibliography h1 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+.page-heading > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 610px;
+  margin-bottom: 0;
+}
+.intro-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: start;
+}
+.intro-copy p:not(.eyebrow) {
+  font-size: 14px;
+  color: var(--muted);
+}
+.intro-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.quick-navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 55px;
+  border: 1px solid var(--line);
+}
+.quick-navigation > a {
+  padding: 27px 23px;
+  border-right: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.quick-navigation > a:last-child {
+  border: 0;
+}
+.quick-navigation > a:hover {
+  background: var(--soft);
+}
+.quick-navigation > a > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--orange);
+  margin-bottom: 24px;
+}
+.quick-navigation > a > div > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.quick-navigation h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 25px;
+}
+.quick-navigation p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.quick-nav-action {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 22px;
+}
+.citation {
+  display: block;
+  margin-top: 16px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.citation:hover,
+.citation a:hover {
+  color: var(--orange);
+}
+.cultural-timeline {
+  background: var(--soft);
+}
+.history-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 25px 0 0;
+  gap: 40px;
+  margin: 0;
+}
+.history-timeline li {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.history-timeline time {
+  display: block;
+  color: var(--orange);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+.history-timeline h3 {
+  font-size: 18px;
+}
+.history-timeline p,
+.culture-grid p,
+.heritage-note p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.culture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+}
+.culture-grid article {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.culture-number {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--orange);
+  margin-bottom: 20px;
+}
+.culture-grid h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 29px;
+}
+.heritage-note {
+  margin-top: 55px;
+  display: flex;
+  gap: 25px;
+  padding: 30px;
+  background: var(--soft);
+}
+.heritage-note > svg {
+  color: var(--orange);
+}
+.heritage-note h3 {
+  font-size: 18px;
+}
+.heritage-note p {
+  margin-bottom: 0;
+}
+.photo-carousel {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.carousel-main {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+}
+.carousel-expand {
+  display: block;
+  padding: 0;
+  position: relative;
+  background: #20382e;
+  color: #fff;
+  width: 100%;
+  min-width: 0;
+}
+.carousel-expand img {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+}
+.carousel-expand > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 25px 23px;
+  background: linear-gradient(transparent, #17231ee6);
+  font-size: 12px;
+}
+.carousel-caption {
+  padding: 40px;
+  align-self: center;
+}
+.carousel-caption .eyebrow {
+  color: var(--orange);
+}
+.carousel-caption h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 34px;
+}
+.carousel-caption p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.carousel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  border-top: 1px solid var(--line);
+}
+.carousel-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+}
+.carousel-arrow:hover {
+  color: var(--orange);
+  border-color: currentColor;
+}
+.carousel-dots {
+  display: flex;
+  gap: 3px;
+}
+.carousel-dots button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+}
+.carousel-dots span {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.carousel-dots [aria-pressed="true"] span {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.bibliography {
+  max-width: 1000px;
+  padding-top: 60px;
+}
+.reference-intro {
+  max-width: 760px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.reference-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--soft);
+  padding: 23px;
+  margin: 30px 0 50px;
+}
+.reference-note svg {
+  color: var(--orange);
+}
+.reference-note p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bibliography h2 {
+  font-size: 34px;
+  margin-top: 45px;
+}
+.apa-list {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 50px;
+}
+.apa-list > li {
+  font-size: 14px;
+  line-height: 2;
+  padding-left: 28px;
+  text-indent: -28px;
+  margin-bottom: 26px;
+  overflow-wrap: anywhere;
+}
+.apa-list a {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.apa-list > li:target {
+  outline: 1px solid var(--orange);
+  outline-offset: 10px;
+}
+.apa-list p {
+  line-height: inherit;
+  margin: 0;
+}
+.apa-list .license-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-indent: 0;
+  font-size: 12px;
+}
+.footer-references {
+  margin: 0 0 35px;
+}
+.school-credits {
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.school-heading {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.school-heading > svg {
+  color: var(--orange);
+}
+.school-heading .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  margin-bottom: 13px;
+}
+.school-heading h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(26px, 3vw, 34px);
+  margin-bottom: 17px;
+  letter-spacing: 0;
+}
+.school-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.school-meta strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.school-authors {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.school-authors > p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+.school-authors ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+}
+.school-authors li {
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 1150px) {
+  .header-cta {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .page-heading {
+    padding-top: 35px;
+    padding-bottom: 30px;
+  }
+  .intro-copy {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .quick-navigation {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 35px;
+  }
+  .quick-navigation > a:nth-child(2) {
+    border-right: 0;
+  }
+  .quick-navigation > a:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .history-timeline,
+  .culture-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .carousel-main {
+    grid-template-columns: 1fr;
+  }
+  .carousel-caption {
+    padding: 24px;
+  }
+  .carousel-caption .eyebrow {
+    margin-bottom: 12px;
+  }
+  .carousel-expand img {
+    height: 340px;
+  }
+  .carousel-caption h3 {
+    font-size: 29px;
+    margin-bottom: 12px;
+  }
+  .carousel-caption p:last-child {
+    margin-bottom: 0;
+  }
+  .heritage-note {
+    padding: 24px;
+  }
+  .school-heading {
+    gap: 14px;
+  }
+  .school-authors ul {
+    gap: 12px 24px;
+  }
+}
+@media (max-width: 440px) {
+  .hero-content > .hero-destination {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+  .quick-navigation {
+    grid-template-columns: 1fr;
+  }
+  .quick-navigation > a {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .quick-navigation > a > div {
+    margin-bottom: 15px;
+  }
+  .quick-navigation h3 {
+    margin-bottom: 10px;
+  }
+  .quick-navigation p {
+    margin-bottom: 0;
+  }
+  .heritage-note {
+    display: block;
+  }
+  .heritage-note > svg {
+    margin-bottom: 18px;
+  }
+  .carousel-expand img {
+    height: 270px;
+  }
+  .carousel-controls {
+    padding: 12px;
+  }
+  .school-heading {
+    display: block;
+  }
+  .school-heading > svg {
+    margin-bottom: 16px;
+  }
+  .school-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .school-authors ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .school-authors li {
+    font-size: 12px;
+  }
+  .apa-list > li {
+    font-size: 13px;
+    padding-left: 20px;
+    text-indent: -20px;
+  }
+}

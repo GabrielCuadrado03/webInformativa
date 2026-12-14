@@ -242,6 +242,16 @@ svg {
   line-height: 1.8;
   margin-bottom: 29px;
 }
+.hero-content > .hero-destination {
+  color: #fff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  line-height: 1.2;
+  max-width: none;
+}
 .hero-buttons {
   display: flex;
   align-items: center;
